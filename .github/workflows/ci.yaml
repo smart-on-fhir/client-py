@@ -19,10 +19,10 @@ jobs:
         python-version: ["3.10", "3.11", "3.12", "3.13", "3.14"]
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Set up Python ${{ matrix.python-version }}
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python-version }}
           cache: pip
@@ -44,7 +44,7 @@ jobs:
 # https://github.com/orgoro/coverage/issues/259
 #      - name: Check coverage report
 #        if: github.ref != 'refs/heads/main'
-#        uses: orgoro/coverage@v3.2
+#        uses: orgoro/coverage@v3.3.1
 #        with:
 #          coverageFile: coverage.xml
 #          token: ${{ secrets.GITHUB_TOKEN }}
